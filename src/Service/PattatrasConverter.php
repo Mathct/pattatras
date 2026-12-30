@@ -13,7 +13,7 @@ final class PattatrasConverter
         $isMultipleOf3 = $number % 3 === 0;
         $isMultipleOf5 = $number % 5 === 0;
 
-        // Le cas « multiple de 3 et de 5 » doit être testé en premier :
+        // Le cas « multiple de 3 et de 5 » doit être testé en premier
         // match s'arrête à la première condition vraie.
         return match (true) {
             $isMultipleOf3 && $isMultipleOf5 => 'Pattatras',
