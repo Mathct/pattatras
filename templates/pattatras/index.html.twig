@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pattatras{% endblock %}
+
+{% block body %}
+    <h1>Pattatras</h1>
+
+    <ul>
+        {% for result in results %}
+            <li>{{ result.number }} → {{ result.text }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
