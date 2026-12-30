@@ -18,9 +18,6 @@ final class PattatrasConverterTest extends TestCase
         self::assertSame($expected, $converter->convert($number));
     }
 
-    /**
-     * @return array<string, array{int, string}>
-     */
     public static function numberProvider(): array
     {
         return [
