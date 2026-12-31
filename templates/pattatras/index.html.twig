@@ -2,12 +2,40 @@
 
 {% block title %}Pattatras{% endblock %}
 
-{% block body %}
-    <h1>Pattatras</h1>
+{% block stylesheets %}
+    <link rel="stylesheet" href="/css/style.css">
+{% endblock %}
 
-    <ul>
-        {% for result in results %}
-            <li>{{ result.number }} → {{ result.text }}</li>
-        {% endfor %}
-    </ul>
+{% block body %}
+    {% set cssClasses = {
+        'Patte': 'patte',
+        'Tatras': 'tatras',
+        'Pattatras': 'pattatras',
+    } %}
+
+    <main>
+        <h1>Pattatras</h1>
+        <p>Tirage de nombres aléatoires entre 1 et 6457.</p>
+
+        <form method="get" action="{{ path('app_pattatras') }}">
+            <label for="count">Quantité de nombres (1 à {{ maxCount }})</label>
+            <input type="number" id="count" name="count" min="1" max="{{ maxCount }}" value="{{ count }}" required>
+            <button type="submit">Nouveau tirage</button>
+        </form>
+
+        <ul class="legend">
+            <li class="patte">Patte : multiple de 3</li>
+            <li class="tatras">Tatras : multiple de 5</li>
+            <li class="pattatras">Pattatras : multiple de 3 et 5</li>
+            <li class="nombre">Nombre : aucun des deux</li>
+        </ul>
+
+        <ul class="results">
+            {% for result in results %}
+                <li class="{{ cssClasses[result.text]|default('nombre') }}">
+                    {{ result.number }} → <strong>{{ result.text }}</strong>
+                </li>
+            {% endfor %}
+        </ul>
+    </main>
 {% endblock %}
